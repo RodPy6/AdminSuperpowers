@@ -35,6 +35,14 @@ class RegistrationError(DatabaseError):
     def __init__(self, message="Registration failed"):
         super().__init__(message)
 
+class APIError(Exception):
+    pass
+
+class NotAuthorizedUserError(APIError):
+    pass
+
+class NonExistentUserError(NotAuthorizedUserError):
+    pass
 
 class OopsMyFaultError(Exception):
     """Raises when a function is called improperly by the code. It's the developer's wrong input and not the user's."""
