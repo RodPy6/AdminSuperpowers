@@ -69,4 +69,5 @@ def create_tables():
         return True
 
 
-create_tables()
+if __name__ == "__main__":
+    create_tables()

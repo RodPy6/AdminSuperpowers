@@ -154,7 +154,7 @@ def add_theme(theme: str):
         raise DatabaseError("Theme addition failed.")
 
 
-def update_theme(theme_id: int, new_theme_name: str):
+def update_theme(theme_name: str, new_theme_name: str):
     try:
         with get_central_data_base() as cursor:
             cursor.execute("""
@@ -163,8 +163,8 @@ def update_theme(theme_id: int, new_theme_name: str):
             SET
                 theme = %s
             WHERE
-                id = %s
-            """, (new_theme_name, theme_id))
+                theme = %s
+            """, (new_theme_name, theme_name))
             return True
 
     except mysql.IntegrityError as e:
@@ -198,17 +198,17 @@ def fetch_themes():
         with get_central_data_base() as cursor:
             cursor.execute("""
             SELECT
-                *
+                theme, is_active
             FROM
                 themes
             """)
             return cursor.fetchall()
 
     except Exception:
-        raise DatabaseError("Themes fetch failed.")
+        return [("default", True)]
 
 
-def change_active_theme(theme_id: int):
+def change_active_theme(theme_name: str):
     try:
         with get_central_data_base() as cursor:
             cursor.execute("""
@@ -226,10 +226,10 @@ def change_active_theme(theme_id: int):
             SET
                 is_active = TRUE
             WHERE
-                id = %s
-            """, (theme_id, ))
+                theme = %s
+            """, (theme_name, ))
             if cursor.rowcount == 0:
-                raise OopsMyFaultError(f"Theme {theme_id} does not exist.")
+                raise OopsMyFaultError(f"Theme {theme_name} does not exist.")
             return True
 
     except OopsMyFaultError:
