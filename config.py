@@ -17,6 +17,9 @@ PERSONAL_EMAIL = os.environ["PERSONAL_EMAIL"]
 GITHUB = os.environ["GITHUB"]
 
 AUTH_APP_URL = os.environ["AUTH_APP_URL"]
+SERVER_UPTIME_MONITOR_URL = os.environ["SERVER_UPTIME_MONITOR_URL"]
+LOCAL_UPTIME_MONITOR_URL = os.environ["LOCAL_UPTIME_MONITOR_URL"]
+
 
 DEFAULT_LANDING_PAGE_CONTENT = ("Name: Nikiforos Rodopoulos\n"
         "Age: 24\n"
