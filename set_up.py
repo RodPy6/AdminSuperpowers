@@ -66,6 +66,19 @@ def create_tables():
         # FOREIGN KEY (app_category) REFERENCES apps(category)
         # )
         # """)
+
+        cursor.execute("""
+        CREATE TABLE IF NOT EXISTS downloadable_applications(
+        
+        id                          INTEGER PRIMARY KEY AUTO_INCREMENT,
+        name                        VARCHAR(50) NOT NULL,
+        extension                   VARCHAR(20) NOT NULL,
+        minimum_clearance           INTEGER NOT NULL DEFAULT 3,
+        os                          VARCHAR(20)  NOT NULL,
+        description                 VARCHAR(500) NOT NULL DEFAULT '',
+        is_active                   BOOLEAN NOT NULL DEFAULT TRUE
+        )
+        """)
         return True
 
 

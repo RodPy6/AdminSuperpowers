@@ -7,20 +7,44 @@ CENTRAL_DB_USER = os.environ["CENTRAL_DB_USER"]
 CENTRAL_DB_PASSWORD = os.environ["CENTRAL_DB_PASSWORD"]
 CENTRAL_DB_NAME = os.environ["CENTRAL_DB_NAME"]
 
+#  Flask
 FLASK_SECRET_KEY = os.environ["FLASK_SECRET_KEY"]
 SESSION_COOKIE_DOMAIN = os.environ["SESSION_COOKIE_DOMAIN"]
 
+#  Email Credentials
 NIKIFOROS_EMAIL = os.environ["NIKIFOROS_EMAIL"]
 NIKIFOROS_EMAIL_PASSWORD = os.environ["NIKIFOROS_EMAIL_PASSWORD"]
 PERSONAL_EMAIL = os.environ["PERSONAL_EMAIL"]
 
 GITHUB = os.environ["GITHUB"]
 
+#  URLS
 AUTH_APP_URL = os.environ["AUTH_APP_URL"]
 SERVER_UPTIME_MONITOR_URL = os.environ["SERVER_UPTIME_MONITOR_URL"]
 LOCAL_UPTIME_MONITOR_URL = os.environ["LOCAL_UPTIME_MONITOR_URL"]
 
+#  Downloadable Applications
+ALLOWED_EXTENSIONS = {
+                     ".dmg", ".pkg",                     # macOS
+                     ".exe", ".msi",                     # Windows
+                     ".appimage", ".deb", ".rpm",        # Linux
+                     ".apk",                             # Android
+                     ".ipa",                             # iOS
+                     ".zip",                             # any platform
+                     }
+EXTENSION_TO_OS = [
+    (".app/", "macOS"), (".dmg", "macOS"), (".pkg", "macOS"),
+    (".exe", "Windows"), (".msi", "Windows"),
+    (".appimage", "Linux"), (".deb", "Linux"), (".rpm", "Linux"),
+    (".apk", "Android"),
+    (".ipa", "iOS"),
+]
 
+ALLOWED_OPERATING_SYSTEMS = {"macOS", "Windows", "Linux", "Android", "iOS"}
+DOWNLOADABLE_APPS_DIRECTORY = os.environ["DOWNLOADABLE_APPS_DIRECTORY"]
+CLEARANCE = {"user": 1, "trusted": 2, "admin": 3}
+
+# Landing Page
 DEFAULT_LANDING_PAGE_CONTENT = ("Name: Nikiforos Rodopoulos\n"
         "Age: 24\n"
         "Country: Greece\n"
